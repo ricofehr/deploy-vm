@@ -17,7 +17,7 @@
 
 ## 4. Live check
 
-- [ ] 4.1 Once the `yakir-deploy-vm` scale set is live (ai-factory runner change merged): `Ansible Lint` runs on a runner pod of it and passes
+- [x] 4.1 Once the `yakir-deploy-vm` scale set is live (ai-factory runner change merged): `Ansible Lint` runs on a runner pod of it and passes Done: on PR #1, both runs passed on `yakir-deploy-vm` runner pods (e.g. `yakir-deploy-vm-runner-2qqxl`); the log shows Galaxy failing and the GitHub fallback.
 
 ## 5. Follow-ups asked during review
 
