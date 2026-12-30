@@ -44,8 +44,10 @@ updates:
     # providers.tf allows any azurerm 3.x and no lock file is committed, so the
     # only possible PR is azurerm 4 (breaking), which no CI job checks.
     ignore:
+      # update-types does not match a widened constraint (it opened ~>5.16):
+      # pin the range instead.
       - dependency-name: "hashicorp/azurerm"
-        update-types: ["version-update:semver-major"]
+        versions: [">= 4.0"]
     groups:
       terraform-minor-patch:
         patterns: ["*"]
