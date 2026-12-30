@@ -1,0 +1,20 @@
+## 1. Pinned tools and collections
+
+- [x] 1.1 Add `requirements.txt` (ansible-core 2.22.1, ansible-lint 26.11.1); move `ansible.posix` to 1.5.2 in `ansible/requirements.yml`
+- [x] 1.2 Gitignore `ansible/collections/` (already excluded in `ansible/.ansible-lint`)
+- [x] 1.3 Add `.github/scripts/install-collections.sh`: fallback table checked against `ansible/requirements.yml`, Galaxy install with a timeout, GitHub fallback at the pinned commit, installed version read from `MANIFEST.json`
+- [x] 1.4 Check locally: with Galaxy down the fallback installs 7.0.1 and 1.5.2; a changed pin fails naming both versions; a broken `requirements.yml` fails; shellcheck clean; `ansible-lint --offline` passes at profile `production`, and fails when `ansible.posix` is missing
+
+## 2. Workflows on yakir
+
+- [x] 2.1 Rewrite `.github/workflows/ansible-lint.yml` (job `build`, name `Ansible Lint`): `runs-on: yakir`, timeout, `contents: read`, checkout (with submodules) and setup-python pinned by SHA, `ANSIBLE_COLLECTIONS_PATH`, the install script, `ansible-lint --offline` from `ansible/`
+- [x] 2.2 Add `.github/actionlint.yaml` declaring `yakir`; actionlint clean
+
+## 3. OpenSpec and docs
+
+- [x] 3.1 `openspec init`, copy the shared `openspec-archive.yml` verbatim
+- [x] 3.2 README: how to lint locally and what CI runs
+
+## 4. Live check
+
+- [ ] 4.1 Once the `yakir-deploy-vm` scale set is live (ai-factory runner change merged): `Ansible Lint` runs on a runner pod of it and passes

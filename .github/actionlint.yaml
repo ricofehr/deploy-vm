@@ -1,0 +1,5 @@
+---
+# The label of the self-hosted ARC scale sets every shared workflow runs on.
+self-hosted-runner:
+  labels:
+    - yakir
