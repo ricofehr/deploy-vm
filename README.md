@@ -33,3 +33,17 @@ Run with arguments (replace OWN_IP, PREFIX_NAME and SSH_USERNAME with your value
 $ ./deploy-to-azure -i $OWN_IP -p $PREFIX_NAME -s $SSH_USERNAME
 ```
 
+## Lint
+
+```sh
+git submodule update --init --recursive
+pip install -r requirements.txt
+.github/scripts/install-collections.sh   # ansible/requirements.yml into ansible/collections/ (Galaxy, else GitHub)
+cd ansible && ANSIBLE_COLLECTIONS_PATH="$PWD/collections" ansible-lint --offline   # profile "production" (.ansible-lint)
+```
+
+CI (`.github/workflows/ansible-lint.yml`, check `Ansible Lint`) runs the same commands on the
+self-hosted `yakir` runners. The install script falls back to each collection's GitHub repository at
+a pinned commit when Galaxy fails. Bumping a collection in `ansible/requirements.yml` means bumping
+its line in the script's `FALLBACK` table too (version and the release tag's commit); every run
+checks the version, the commit is only exercised when the fallback runs.

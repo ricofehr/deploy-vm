@@ -1,0 +1,52 @@
+# Weekly dependency updates. Minor and patch updates are grouped per ecosystem;
+# each major update gets its own PR (submodules: one PR each).
+# Not covered (no Dependabot ecosystem): Ansible Galaxy collections in ansible/requirements.yml; bump them
+# by hand, with their line in .github/scripts/install-collections.sh; the molecule
+# image docker.io/ricofehr/ansible:0.2-* (ansible/molecule/default/molecule.yml) and the
+# Vagrant box bento/ubuntu-22.04 (Vagrantfile).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # The ansible-core / ansible-lint venv (requirements.txt).
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      pip-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # The roles under ansible/roles (git submodules).
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Outside authors' roles: Dependabot moves a submodule to its branch head,
+    # not to a release tag, and these run as root on every provisioned VM.
+    # Bump them by hand, to tags.
+    ignore:
+      - dependency-name: "ansible/roles/git"
+      - dependency-name: "ansible/roles/oh-my-zsh"
+
+  - package-ecosystem: "terraform"
+    directory: "/tf/azure"
+    schedule:
+      interval: "weekly"
+    # providers.tf allows any azurerm 3.x and no lock file is committed, so the
+    # only possible PR is azurerm 4 (breaking), which no CI job checks.
+    ignore:
+      - dependency-name: "hashicorp/azurerm"
+        update-types: ["version-update:semver-major"]
+    groups:
+      terraform-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
