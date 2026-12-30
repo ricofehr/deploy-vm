@@ -18,3 +18,8 @@
 ## 4. Live check
 
 - [ ] 4.1 Once the `yakir-deploy-vm` scale set is live (ai-factory runner change merged): `Ansible Lint` runs on a runner pod of it and passes
+
+## 5. Follow-ups asked during review
+
+- [x] 5.1 Check on every run that each fallback commit is the commit its release tag points to (`git ls-remote`, annotated tags peeled); a mistyped commit fails at once. Verified locally: the real table passes, a commit with one changed character fails naming both commits
+- [x] 5.2 Add `.github/dependabot.yml` (weekly, minor/patch grouped per ecosystem) for every manifest Dependabot supports; list the uncovered pins in its header. Validated with `check-jsonschema --builtin-schema vendor.dependabot`

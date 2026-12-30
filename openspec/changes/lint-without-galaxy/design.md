@@ -52,3 +52,8 @@ linted in its own repository); vendoring the collections; caching between runs; 
 - [Dependabot bumps `requirements.yml` alone] → the table check fails and names both versions.
 - [pip resolves unpinned transitive dependencies] → same as the action; the direct tools are pinned.
 - [Old collections on a new ansible-core] → only the lint runs them; it passes with 7.0.1 and 1.5.2.
+
+## Follow-ups
+
+- **Tag commits checked on every run.** The version column alone does not prove the commit; `git ls-remote --tags` of `refs/tags/<version>` (and its peeled `^{}` line) must equal the fallback commit, so a mistyped commit fails on every run instead of at the next Galaxy outage. It costs one request per collection to GitHub, which the fallback needs anyway.
+- **Dependabot.** Weekly updates for GitHub Actions, the pip-pinned lint tools and every other supported manifest; Galaxy collections have no Dependabot ecosystem, so they stay manual (with their fallback line).

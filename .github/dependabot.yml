@@ -1,0 +1,39 @@
+# Weekly dependency updates. Minor and patch updates are grouped per ecosystem;
+# each major update gets its own PR (submodules: one PR each).
+# Not covered (no Dependabot ecosystem): Ansible Galaxy collections in ansible/requirements.yml; bump them
+# by hand, with their line in .github/scripts/install-collections.sh.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # The ansible-core / ansible-lint venv (requirements.txt).
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      pip-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # The roles under ansible/roles (git submodules).
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "terraform"
+    directory: "/tf/azure"
+    schedule:
+      interval: "weekly"
+    groups:
+      terraform-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
